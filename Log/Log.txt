@@ -1,0 +1,609 @@
+ASAN_OPTIONS=detect_leaks=0:halt_on_error=1:heap_profile=1 \
+TEXMFHOME=~/texmf \
+    ./build/bin/okular test.dvi 2>&1 | grep -v "QObject\|Thread\|Breeze\|Scroll\|KCrash"
+
+HEAP PROFILE at RSS 354Mb
+Live Heap Allocations: 15858285 bytes in 107568 chunks; quarantined: 96869935 bytes in 363956 chunks; 15057 other chunks; total chunks: 486581; showing top 90% (at most 20 unique contexts)
+1824687 byte(s) (11%) in 112 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f6729dffde9  (/lib/x86_64-linux-gnu/libfreetype.so.6+0x18de9) (BuildId: 8e605bfcc074e2b55337bf5aa864bf9f03f77fac)
+
+1337216 byte(s) (8%) in 376 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c787e6b in QImageData::create(QSize const&, QImage::Format) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x187e6b) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+1143214 byte(s) (7%) in 2154 allocation(s)
+    #0 0x7f672e4f3b58 in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:85
+    #1 0x7f672c2788c7 in QArrayData::reallocateUnaligned(QArrayData*, void*, long long, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x2788c7) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+996732 byte(s) (6%) in 13946 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+    #2 0x22442f179b4d8fff  (<unknown module>)
+
+670848 byte(s) (4%) in 20 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672cb17c9c  (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x517c9c) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+615000 byte(s) (3%) in 375 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c8cd0e7 in QRasterPaintEngine::QRasterPaintEngine(QPaintDevice*) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x2cd0e7) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+377856 byte(s) (2%) in 246 allocation(s)
+    #0 0x7f672e4f58d8 in operator new[](unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:98
+    #1 0x7f672dbeb3db  (/lib/x86_64-linux-gnu/libQt6Xml.so.6+0x193db) (BuildId: d324bd35463da50bf52c8a5038c97bb3041044c7)
+
+335368 byte(s) (2%) in 3811 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+
+271748 byte(s) (1%) in 2615 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278657 in QArrayData::allocate(QArrayData**, long long, long long, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278657) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+271656 byte(s) (1%) in 693 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+
+267120 byte(s) (1%) in 2385 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c9be52f in QFontDatabasePrivate::family(QString const&, QFontDatabasePrivate::FamilyRequestFlags) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x3be52f) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+263952 byte(s) (1%) in 5499 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c9be14a in QtFontFoundry::style(QtFontStyle::Key const&, QString const&, bool) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x3be14a) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+236992 byte(s) (1%) in 1386 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c1cac54  (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x1cac54) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+209400 byte(s) (1%) in 1745 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672cf7a8f3  (/lib/x86_64-linux-gnu/libKF6ConfigCore.so.6+0x2f8f3) (BuildId: 4633c2482969f273c5579e99f8c126634d33a716)
+
+203840 byte(s) (1%) in 196 allocation(s)
+    #0 0x7f672e4f4610 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x7f672ba4dad4 in __new_exitfn stdlib/cxa_atexit.c:112
+
+203454 byte(s) (1%) in 160 allocation(s)
+    #0 0x7f672e4f4610 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x7f672ebe1309 in calloc ../include/rtld-malloc.h:44
+    #2 0x7f672ebe1309 in _dl_new_object elf/dl-object.c:92
+
+178864 byte(s) (1%) in 3194 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672cb62aec  (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x562aec) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+169792 byte(s) (1%) in 2397 allocation(s)
+    #0 0x7f672e4f3b58 in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:85
+    #1 0x7f672c9be22d in QtFontFoundry::style(QtFontStyle::Key const&, QString const&, bool) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x3be22d) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+165165 byte(s) (1%) in 44 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f6729dffd1f  (/lib/x86_64-linux-gnu/libfreetype.so.6+0x18d1f) (BuildId: 8e605bfcc074e2b55337bf5aa864bf9f03f77fac)
+
+153184 byte(s) (0%) in 615 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c1caa74  (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x1caa74) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+
+
+HEAP PROFILE at RSS 392Mb
+Live Heap Allocations: 18559348 bytes in 138932 chunks; quarantined: 114299681 bytes in 512707 chunks; 17341 other chunks; total chunks: 668980; showing top 90% (at most 20 unique contexts)
+1824679 byte(s) (9%) in 111 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f6729dffde9  (/lib/x86_64-linux-gnu/libfreetype.so.6+0x18de9) (BuildId: 8e605bfcc074e2b55337bf5aa864bf9f03f77fac)
+
+1402752 byte(s) (7%) in 377 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c787e6b in QImageData::create(QSize const&, QImage::Format) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x187e6b) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+1397488 byte(s) (7%) in 20837 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+    #2 0xfefefefefefefefd  (<unknown module>)
+
+1175952 byte(s) (6%) in 2244 allocation(s)
+    #0 0x7f672e4f3b58 in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:85
+    #1 0x7f672c2788c7 in QArrayData::reallocateUnaligned(QArrayData*, void*, long long, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x2788c7) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+1082364 byte(s) (5%) in 15581 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+    #2 0x22442f179b4d8fff  (<unknown module>)
+
+793016 byte(s) (4%) in 5831 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f66fe57ae01  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17ae01) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #2 0x7f66fe57aa2e  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17aa2e) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #3 0x7f66fe57a5d7  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17a5d7) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #4 0x7f66fe57a41f  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17a41f) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #5 0x7f66fe579a84  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x179a84) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #6 0x7f66fe578d8e  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x178d8e) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #7 0x7f66fe578293  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x178293) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #8 0x7f66fe5779bd  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x1779bd) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #9 0x7f66fe5763cd  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x1763cd) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #10 0x7f66fe57b1b4  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17b1b4) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #11 0x7f66fe4bd461  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0xbd461) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #12 0x7f66fe48ba10  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x8ba10) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #13 0x7f67095553ef  (/home/nolan/下載/okular/build/bin/libOkular6Core.so.4+0x3553ef) (BuildId: c01c97c05e75f3d7026bf0a0a027cd7cd2aef423)
+    #14 0x7f670941d429  (/home/nolan/下載/okular/build/bin/libOkular6Core.so.4+0x21d429) (BuildId: c01c97c05e75f3d7026bf0a0a027cd7cd2aef423)
+    #15 0x7f670943524c  (/home/nolan/下載/okular/build/bin/libOkular6Core.so.4+0x23524c) (BuildId: c01c97c05e75f3d7026bf0a0a027cd7cd2aef423)
+    #16 0x7f670675b855  (/home/nolan/下載/okular/build/bin/kf6/parts/okularpart.so+0x35b855) (BuildId: 97583d4060af11ba17c6303f8afeab313f109857)
+    #17 0x7f670675d5f8  (/home/nolan/下載/okular/build/bin/kf6/parts/okularpart.so+0x35d5f8) (BuildId: 97583d4060af11ba17c6303f8afeab313f109857)
+    #18 0x7f672eb79024  (/lib/x86_64-linux-gnu/libKF6Parts.so.6+0x1f024) (BuildId: bfdbdd867bc0c2cdd526b190c6fe02e1a4824cf2)
+
+670848 byte(s) (3%) in 20 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672cb17c9c  (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x517c9c) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+616640 byte(s) (3%) in 376 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c8cd0e7 in QRasterPaintEngine::QRasterPaintEngine(QPaintDevice*) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x2cd0e7) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+351648 byte(s) (1%) in 3996 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+
+333312 byte(s) (1%) in 217 allocation(s)
+    #0 0x7f672e4f58d8 in operator new[](unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:98
+    #1 0x7f672dbeb3db  (/lib/x86_64-linux-gnu/libQt6Xml.so.6+0x193db) (BuildId: d324bd35463da50bf52c8a5038c97bb3041044c7)
+
+288512 byte(s) (1%) in 736 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+
+282856 byte(s) (1%) in 2715 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278657 in QArrayData::allocate(QArrayData**, long long, long long, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278657) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+267120 byte(s) (1%) in 2385 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c9be52f in QFontDatabasePrivate::family(QString const&, QFontDatabasePrivate::FamilyRequestFlags) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x3be52f) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+263952 byte(s) (1%) in 5499 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c9be14a in QtFontFoundry::style(QtFontStyle::Key const&, QString const&, bool) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x3be14a) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+249184 byte(s) (1%) in 1463 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c1cac54  (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x1cac54) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+209400 byte(s) (1%) in 1745 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672cf7a8f3  (/lib/x86_64-linux-gnu/libKF6ConfigCore.so.6+0x2f8f3) (BuildId: 4633c2482969f273c5579e99f8c126634d33a716)
+
+204771 byte(s) (1%) in 161 allocation(s)
+    #0 0x7f672e4f4610 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x7f672ebe1309 in calloc ../include/rtld-malloc.h:44
+    #2 0x7f672ebe1309 in _dl_new_object elf/dl-object.c:92
+
+203840 byte(s) (1%) in 196 allocation(s)
+    #0 0x7f672e4f4610 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x7f672ba4dad4 in __new_exitfn stdlib/cxa_atexit.c:112
+
+178864 byte(s) (0%) in 3194 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672cb62aec  (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x562aec) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+176372 byte(s) (0%) in 4428 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+
+
+HEAP PROFILE at RSS 446Mb
+Live Heap Allocations: 24273818 bytes in 197350 chunks; quarantined: 143527343 bytes in 747076 chunks; 17379 other chunks; total chunks: 961805; showing top 90% (at most 20 unique contexts)
+5001264 byte(s) (20%) in 56114 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+    #2 0xfefefefefefefefd  (<unknown module>)
+
+2388840 byte(s) (9%) in 17565 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f66fe57ae01  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17ae01) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #2 0x7f66fe57aa2e  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17aa2e) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #3 0x7f66fe57a5d7  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17a5d7) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #4 0x7f66fe57a41f  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17a41f) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #5 0x7f66fe579a84  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x179a84) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #6 0x7f66fe578d8e  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x178d8e) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #7 0x7f66fe578293  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x178293) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #8 0x7f66fe5779bd  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x1779bd) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #9 0x7f66fe5763cd  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x1763cd) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #10 0x7f66fe57b1b4  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17b1b4) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #11 0x7f66fe4bd461  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0xbd461) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #12 0x7f66fe48ba10  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x8ba10) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #13 0x7f67095553ef  (/home/nolan/下載/okular/build/bin/libOkular6Core.so.4+0x3553ef) (BuildId: c01c97c05e75f3d7026bf0a0a027cd7cd2aef423)
+    #14 0x7f670941d429  (/home/nolan/下載/okular/build/bin/libOkular6Core.so.4+0x21d429) (BuildId: c01c97c05e75f3d7026bf0a0a027cd7cd2aef423)
+    #15 0x7f670943524c  (/home/nolan/下載/okular/build/bin/libOkular6Core.so.4+0x23524c) (BuildId: c01c97c05e75f3d7026bf0a0a027cd7cd2aef423)
+    #16 0x7f670675b855  (/home/nolan/下載/okular/build/bin/kf6/parts/okularpart.so+0x35b855) (BuildId: 97583d4060af11ba17c6303f8afeab313f109857)
+    #17 0x7f670675d5f8  (/home/nolan/下載/okular/build/bin/kf6/parts/okularpart.so+0x35d5f8) (BuildId: 97583d4060af11ba17c6303f8afeab313f109857)
+    #18 0x7f672eb79024  (/lib/x86_64-linux-gnu/libKF6Parts.so.6+0x1f024) (BuildId: bfdbdd867bc0c2cdd526b190c6fe02e1a4824cf2)
+
+1824679 byte(s) (7%) in 111 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f6729dffde9  (/lib/x86_64-linux-gnu/libfreetype.so.6+0x18de9) (BuildId: 8e605bfcc074e2b55337bf5aa864bf9f03f77fac)
+
+1612472 byte(s) (6%) in 26989 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+    #2 0x22442f179b4d8fff  (<unknown module>)
+
+1402752 byte(s) (5%) in 377 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c787e6b in QImageData::create(QSize const&, QImage::Format) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x187e6b) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+1175952 byte(s) (4%) in 2244 allocation(s)
+    #0 0x7f672e4f3b58 in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:85
+    #1 0x7f672c2788c7 in QArrayData::reallocateUnaligned(QArrayData*, void*, long long, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x2788c7) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+670848 byte(s) (2%) in 20 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672cb17c9c  (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x517c9c) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+616640 byte(s) (2%) in 376 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c8cd0e7 in QRasterPaintEngine::QRasterPaintEngine(QPaintDevice*) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x2cd0e7) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+351648 byte(s) (1%) in 3996 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+
+333312 byte(s) (1%) in 217 allocation(s)
+    #0 0x7f672e4f58d8 in operator new[](unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:98
+    #1 0x7f672dbeb3db  (/lib/x86_64-linux-gnu/libQt6Xml.so.6+0x193db) (BuildId: d324bd35463da50bf52c8a5038c97bb3041044c7)
+
+288512 byte(s) (1%) in 736 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+
+282792 byte(s) (1%) in 2714 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278657 in QArrayData::allocate(QArrayData**, long long, long long, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278657) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+267120 byte(s) (1%) in 2385 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c9be52f in QFontDatabasePrivate::family(QString const&, QFontDatabasePrivate::FamilyRequestFlags) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x3be52f) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+263952 byte(s) (1%) in 5499 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c9be14a in QtFontFoundry::style(QtFontStyle::Key const&, QString const&, bool) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x3be14a) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+249184 byte(s) (1%) in 1463 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c1cac54  (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x1cac54) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+209400 byte(s) (0%) in 1745 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672cf7a8f3  (/lib/x86_64-linux-gnu/libKF6ConfigCore.so.6+0x2f8f3) (BuildId: 4633c2482969f273c5579e99f8c126634d33a716)
+
+204771 byte(s) (0%) in 161 allocation(s)
+    #0 0x7f672e4f4610 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x7f672ebe1309 in calloc ../include/rtld-malloc.h:44
+    #2 0x7f672ebe1309 in _dl_new_object elf/dl-object.c:92
+
+203840 byte(s) (0%) in 196 allocation(s)
+    #0 0x7f672e4f4610 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x7f672ba4dad4 in __new_exitfn stdlib/cxa_atexit.c:112
+
+178864 byte(s) (0%) in 3194 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672cb62aec  (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x562aec) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+176372 byte(s) (0%) in 4428 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+
+
+HEAP PROFILE at RSS 496Mb
+Live Heap Allocations: 29599726 bytes in 257669 chunks; quarantined: 169351617 bytes in 990622 chunks; 17476 other chunks; total chunks: 1265767; showing top 90% (at most 20 unique contexts)
+8359216 byte(s) (28%) in 97590 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+    #2 0xfefefefefefefefd  (<unknown module>)
+
+4069256 byte(s) (13%) in 29921 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f66fe57ae01  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17ae01) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #2 0x7f66fe57aa2e  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17aa2e) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #3 0x7f66fe57a5d7  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17a5d7) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #4 0x7f66fe57a41f  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17a41f) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #5 0x7f66fe579a84  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x179a84) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #6 0x7f66fe578d8e  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x178d8e) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #7 0x7f66fe578293  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x178293) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #8 0x7f66fe5779bd  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x1779bd) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #9 0x7f66fe5763cd  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x1763cd) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #10 0x7f66fe57b1b4  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17b1b4) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #11 0x7f66fe4bd461  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0xbd461) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #12 0x7f66fe48ba10  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x8ba10) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #13 0x7f67095553ef  (/home/nolan/下載/okular/build/bin/libOkular6Core.so.4+0x3553ef) (BuildId: c01c97c05e75f3d7026bf0a0a027cd7cd2aef423)
+    #14 0x7f670941d429  (/home/nolan/下載/okular/build/bin/libOkular6Core.so.4+0x21d429) (BuildId: c01c97c05e75f3d7026bf0a0a027cd7cd2aef423)
+    #15 0x7f670943524c  (/home/nolan/下載/okular/build/bin/libOkular6Core.so.4+0x23524c) (BuildId: c01c97c05e75f3d7026bf0a0a027cd7cd2aef423)
+    #16 0x7f670675b855  (/home/nolan/下載/okular/build/bin/kf6/parts/okularpart.so+0x35b855) (BuildId: 97583d4060af11ba17c6303f8afeab313f109857)
+    #17 0x7f670675d5f8  (/home/nolan/下載/okular/build/bin/kf6/parts/okularpart.so+0x35d5f8) (BuildId: 97583d4060af11ba17c6303f8afeab313f109857)
+    #18 0x7f672eb79024  (/lib/x86_64-linux-gnu/libKF6Parts.so.6+0x1f024) (BuildId: bfdbdd867bc0c2cdd526b190c6fe02e1a4824cf2)
+
+1910796 byte(s) (6%) in 33476 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+    #2 0x22442f179b4d8fff  (<unknown module>)
+
+1824679 byte(s) (6%) in 111 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f6729dffde9  (/lib/x86_64-linux-gnu/libfreetype.so.6+0x18de9) (BuildId: 8e605bfcc074e2b55337bf5aa864bf9f03f77fac)
+
+1402752 byte(s) (4%) in 377 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c787e6b in QImageData::create(QSize const&, QImage::Format) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x187e6b) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+1175952 byte(s) (3%) in 2244 allocation(s)
+    #0 0x7f672e4f3b58 in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:85
+    #1 0x7f672c2788c7 in QArrayData::reallocateUnaligned(QArrayData*, void*, long long, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x2788c7) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+670848 byte(s) (2%) in 20 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672cb17c9c  (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x517c9c) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+616640 byte(s) (2%) in 376 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c8cd0e7 in QRasterPaintEngine::QRasterPaintEngine(QPaintDevice*) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x2cd0e7) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+351648 byte(s) (1%) in 3996 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+
+333312 byte(s) (1%) in 217 allocation(s)
+    #0 0x7f672e4f58d8 in operator new[](unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:98
+    #1 0x7f672dbeb3db  (/lib/x86_64-linux-gnu/libQt6Xml.so.6+0x193db) (BuildId: d324bd35463da50bf52c8a5038c97bb3041044c7)
+
+288512 byte(s) (0%) in 736 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+
+282792 byte(s) (0%) in 2714 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278657 in QArrayData::allocate(QArrayData**, long long, long long, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278657) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+267120 byte(s) (0%) in 2385 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c9be52f in QFontDatabasePrivate::family(QString const&, QFontDatabasePrivate::FamilyRequestFlags) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x3be52f) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+263952 byte(s) (0%) in 5499 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c9be14a in QtFontFoundry::style(QtFontStyle::Key const&, QString const&, bool) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x3be14a) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+249184 byte(s) (0%) in 1463 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c1cac54  (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x1cac54) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+209400 byte(s) (0%) in 1745 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672cf7a8f3  (/lib/x86_64-linux-gnu/libKF6ConfigCore.so.6+0x2f8f3) (BuildId: 4633c2482969f273c5579e99f8c126634d33a716)
+
+204771 byte(s) (0%) in 161 allocation(s)
+    #0 0x7f672e4f4610 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x7f672ebe1309 in calloc ../include/rtld-malloc.h:44
+    #2 0x7f672ebe1309 in _dl_new_object elf/dl-object.c:92
+
+203840 byte(s) (0%) in 196 allocation(s)
+    #0 0x7f672e4f4610 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x7f672ba4dad4 in __new_exitfn stdlib/cxa_atexit.c:112
+
+178864 byte(s) (0%) in 3194 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672cb62aec  (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x562aec) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+176372 byte(s) (0%) in 4428 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+
+
+HEAP PROFILE at RSS 559Mb
+Live Heap Allocations: 36313578 bytes in 331168 chunks; quarantined: 203386579 bytes in 1289225 chunks; 17753 other chunks; total chunks: 1638146; showing top 90% (at most 20 unique contexts)
+12502384 byte(s) (34%) in 144940 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+    #2 0xfefefefefefefefd  (<unknown module>)
+
+6118096 byte(s) (16%) in 44986 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f66fe57ae01  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17ae01) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #2 0x7f66fe57aa2e  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17aa2e) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #3 0x7f66fe57a5d7  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17a5d7) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #4 0x7f66fe57a41f  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17a41f) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #5 0x7f66fe579a84  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x179a84) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #6 0x7f66fe578d8e  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x178d8e) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #7 0x7f66fe578293  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x178293) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #8 0x7f66fe5779bd  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x1779bd) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #9 0x7f66fe5763cd  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x1763cd) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #10 0x7f66fe57b1b4  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17b1b4) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #11 0x7f66fe4bd461  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0xbd461) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #12 0x7f66fe48ba10  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x8ba10) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #13 0x7f67095553ef  (/home/nolan/下載/okular/build/bin/libOkular6Core.so.4+0x3553ef) (BuildId: c01c97c05e75f3d7026bf0a0a027cd7cd2aef423)
+    #14 0x7f670941d429  (/home/nolan/下載/okular/build/bin/libOkular6Core.so.4+0x21d429) (BuildId: c01c97c05e75f3d7026bf0a0a027cd7cd2aef423)
+    #15 0x7f670943524c  (/home/nolan/下載/okular/build/bin/libOkular6Core.so.4+0x23524c) (BuildId: c01c97c05e75f3d7026bf0a0a027cd7cd2aef423)
+    #16 0x7f670675b855  (/home/nolan/下載/okular/build/bin/kf6/parts/okularpart.so+0x35b855) (BuildId: 97583d4060af11ba17c6303f8afeab313f109857)
+    #17 0x7f670675d5f8  (/home/nolan/下載/okular/build/bin/kf6/parts/okularpart.so+0x35d5f8) (BuildId: 97583d4060af11ba17c6303f8afeab313f109857)
+    #18 0x7f672eb79024  (/lib/x86_64-linux-gnu/libKF6Parts.so.6+0x1f024) (BuildId: bfdbdd867bc0c2cdd526b190c6fe02e1a4824cf2)
+
+2408190 byte(s) (6%) in 44560 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+    #2 0x22442f179b4d8fff  (<unknown module>)
+
+1824679 byte(s) (5%) in 111 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f6729dffde9  (/lib/x86_64-linux-gnu/libfreetype.so.6+0x18de9) (BuildId: 8e605bfcc074e2b55337bf5aa864bf9f03f77fac)
+
+1402752 byte(s) (3%) in 377 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c787e6b in QImageData::create(QSize const&, QImage::Format) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x187e6b) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+1175952 byte(s) (3%) in 2244 allocation(s)
+    #0 0x7f672e4f3b58 in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:85
+    #1 0x7f672c2788c7 in QArrayData::reallocateUnaligned(QArrayData*, void*, long long, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x2788c7) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+670848 byte(s) (1%) in 20 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672cb17c9c  (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x517c9c) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+616640 byte(s) (1%) in 376 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c8cd0e7 in QRasterPaintEngine::QRasterPaintEngine(QPaintDevice*) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x2cd0e7) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+351648 byte(s) (0%) in 3996 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+
+333312 byte(s) (0%) in 217 allocation(s)
+    #0 0x7f672e4f58d8 in operator new[](unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:98
+    #1 0x7f672dbeb3db  (/lib/x86_64-linux-gnu/libQt6Xml.so.6+0x193db) (BuildId: d324bd35463da50bf52c8a5038c97bb3041044c7)
+
+288512 byte(s) (0%) in 736 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+
+282792 byte(s) (0%) in 2714 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278657 in QArrayData::allocate(QArrayData**, long long, long long, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278657) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+267120 byte(s) (0%) in 2385 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c9be52f in QFontDatabasePrivate::family(QString const&, QFontDatabasePrivate::FamilyRequestFlags) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x3be52f) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+263952 byte(s) (0%) in 5499 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c9be14a in QtFontFoundry::style(QtFontStyle::Key const&, QString const&, bool) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x3be14a) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+249184 byte(s) (0%) in 1463 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c1cac54  (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x1cac54) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+209400 byte(s) (0%) in 1745 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672cf7a8f3  (/lib/x86_64-linux-gnu/libKF6ConfigCore.so.6+0x2f8f3) (BuildId: 4633c2482969f273c5579e99f8c126634d33a716)
+
+204771 byte(s) (0%) in 161 allocation(s)
+    #0 0x7f672e4f4610 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x7f672ebe1309 in calloc ../include/rtld-malloc.h:44
+    #2 0x7f672ebe1309 in _dl_new_object elf/dl-object.c:92
+
+203840 byte(s) (0%) in 196 allocation(s)
+    #0 0x7f672e4f4610 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x7f672ba4dad4 in __new_exitfn stdlib/cxa_atexit.c:112
+
+178864 byte(s) (0%) in 3194 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672cb62aec  (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x562aec) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+176372 byte(s) (0%) in 4428 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+
+
+HEAP PROFILE at RSS 640Mb
+Live Heap Allocations: 37216402 bytes in 337725 chunks; quarantined: 238075268 bytes in 1375255 chunks; 21643 other chunks; total chunks: 1734623; showing top 90% (at most 20 unique contexts)
+12562308 byte(s) (33%) in 145798 allocation(s)
+org.kde.okular.generators.dvi.core: Fatal Error: "未預期的 255 在 PK 檔案 /home/nolan/texmf/fonts/pk/lexmarks/public/cm/dpi1200/cmr10.1200pk"
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+    #2 0xfefefefefefefefd  (<unknown module>)
+
+6145432 byte(s) (16%) in 45187 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f66fe57ae01  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17ae01) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #2 0x7f66fe57aa2e  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17aa2e) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #3 0x7f66fe57a5d7  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17a5d7) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #4 0x7f66fe57a41f  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17a41f) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #5 0x7f66fe579a84  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x179a84) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #6 0x7f66fe578d8e  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x178d8e) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #7 0x7f66fe578293  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x178293) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #8 0x7f66fe5779bd  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x1779bd) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #9 0x7f66fe5763cd  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x1763cd) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #10 0x7f66fe57b1b4  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x17b1b4) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #11 0x7f66fe4bd461  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0xbd461) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #12 0x7f66fe48ba10  (/home/nolan/下載/okular/build/bin/okular_generators/okularGenerator_dvi.so+0x8ba10) (BuildId: 1f605184b739b867c7b554db9f6e818a2a353367)
+    #13 0x7f67095553ef  (/home/nolan/下載/okular/build/bin/libOkular6Core.so.4+0x3553ef) (BuildId: c01c97c05e75f3d7026bf0a0a027cd7cd2aef423)
+    #14 0x7f670941d429  (/home/nolan/下載/okular/build/bin/libOkular6Core.so.4+0x21d429) (BuildId: c01c97c05e75f3d7026bf0a0a027cd7cd2aef423)
+    #15 0x7f670943524c  (/home/nolan/下載/okular/build/bin/libOkular6Core.so.4+0x23524c) (BuildId: c01c97c05e75f3d7026bf0a0a027cd7cd2aef423)
+    #16 0x7f670675b855  (/home/nolan/下載/okular/build/bin/kf6/parts/okularpart.so+0x35b855) (BuildId: 97583d4060af11ba17c6303f8afeab313f109857)
+    #17 0x7f670675d5f8  (/home/nolan/下載/okular/build/bin/kf6/parts/okularpart.so+0x35d5f8) (BuildId: 97583d4060af11ba17c6303f8afeab313f109857)
+    #18 0x7f672eb79024  (/lib/x86_64-linux-gnu/libKF6Parts.so.6+0x1f024) (BuildId: bfdbdd867bc0c2cdd526b190c6fe02e1a4824cf2)
+
+2423056 byte(s) (6%) in 44749 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+    #2 0x22442f179b4d8fff  (<unknown module>)
+
+1824899 byte(s) (4%) in 112 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f6729dffde9  (/lib/x86_64-linux-gnu/libfreetype.so.6+0x18de9) (BuildId: 8e605bfcc074e2b55337bf5aa864bf9f03f77fac)
+
+1483712 byte(s) (3%) in 416 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c787e6b in QImageData::create(QSize const&, QImage::Format) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x187e6b) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+1204978 byte(s) (3%) in 2395 allocation(s)
+    #0 0x7f672e4f3b58 in realloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:85
+    #1 0x7f672c2788c7 in QArrayData::reallocateUnaligned(QArrayData*, void*, long long, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x2788c7) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+680600 byte(s) (1%) in 415 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c8cd0e7 in QRasterPaintEngine::QRasterPaintEngine(QPaintDevice*) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x2cd0e7) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+670848 byte(s) (1%) in 20 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672cb17c9c  (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x517c9c) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+375848 byte(s) (1%) in 4271 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+
+347764 byte(s) (0%) in 3121 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278657 in QArrayData::allocate(QArrayData**, long long, long long, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278657) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+335552 byte(s) (0%) in 856 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+
+333312 byte(s) (0%) in 217 allocation(s)
+    #0 0x7f672e4f58d8 in operator new[](unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:98
+    #1 0x7f672dbeb3db  (/lib/x86_64-linux-gnu/libQt6Xml.so.6+0x193db) (BuildId: d324bd35463da50bf52c8a5038c97bb3041044c7)
+
+271776 byte(s) (0%) in 1605 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c1cac54  (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x1cac54) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+267120 byte(s) (0%) in 2385 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c9be52f in QFontDatabasePrivate::family(QString const&, QFontDatabasePrivate::FamilyRequestFlags) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x3be52f) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+263952 byte(s) (0%) in 5499 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672c9be14a in QtFontFoundry::style(QtFontStyle::Key const&, QString const&, bool) (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x3be14a) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+209400 byte(s) (0%) in 1745 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672cf7a8f3  (/lib/x86_64-linux-gnu/libKF6ConfigCore.so.6+0x2f8f3) (BuildId: 4633c2482969f273c5579e99f8c126634d33a716)
+
+204880 byte(s) (0%) in 197 allocation(s)
+    #0 0x7f672e4f4610 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x7f672ba4dad4 in __new_exitfn stdlib/cxa_atexit.c:112
+
+204771 byte(s) (0%) in 161 allocation(s)
+    #0 0x7f672e4f4610 in calloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:77
+    #1 0x7f672ebe1309 in calloc ../include/rtld-malloc.h:44
+    #2 0x7f672ebe1309 in _dl_new_object elf/dl-object.c:92
+
+178864 byte(s) (0%) in 3194 allocation(s)
+    #0 0x7f672e4f5778 in operator new(unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:95
+    #1 0x7f672cb62aec  (/lib/x86_64-linux-gnu/libQt6Gui.so.6+0x562aec) (BuildId: 4a8c0dd44716754777613796c3caa9f5132a2107)
+
+177932 byte(s) (0%) in 4476 allocation(s)
+    #0 0x7f672e4f4c57 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x7f672c278817 in QArrayData::allocate2(QArrayData**, long long, QArrayData::AllocationOption) (/lib/x86_64-linux-gnu/libQt6Core.so.6+0x278817) (BuildId: 94d9d631bd658383e9aa6c5526e73c2470b61dd1)
+
+QBasicTimer::stop: Failed. Possibly trying to stop from a different thread
+QBasicTimer::stop: Failed. Possibly trying to stop from a different thread
+QBasicTimer::stop: Failed. Possibly trying to stop from a different thread
+QBasicTimer::stop: Failed. Possibly trying to stop from a different thread
+QBasicTimer::stop: Failed. Possibly trying to stop from a different thread
+QBasicTimer::stop: Failed. Possibly trying to stop from a different thread
+QBasicTimer::stop: Failed. Possibly trying to stop from a different thread
+QBasicTimer::stop: Failed. Possibly trying to stop from a different thread
+QBasicTimer::stop: Failed. Possibly trying to stop from a different thread
+QBasicTimer::stop: Failed. Possibly trying to stop from a different thread
+QBasicTimer::stop: Failed. Possibly trying to stop from a different thread
+nolan@nolan-MS-7C31:~/下載/okular$
